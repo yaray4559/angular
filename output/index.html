@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product Viewer</title>
+<style>
+  .item { cursor: pointer; margin-bottom: 10px; text-align: center; }
+  .item img { width: 100px; display: block; }
+  .item p { margin: 5px 0; }
+</style>
+</head>
+<body>
+<div style="display: flex;">
+  <div style="margin-right: 20px;">
+<div style="display: flex;"><div style="margin-right: 20px;"><div onclick=""selectProductassets"" style="cursor: pointer; margin-bottom: 10px;"><p><span id="interpolation-assetsname"></span></p>
+<img src="assets.source" alt="assets.name" style="width: 100px; display: block;"/>
+</div>
+<div id="images-container"></div>
+</div>
+<div><h2><span id="interpolation-selectedProductname"></span></h2>
+<img src="selectedProduct.source" alt="selectedProduct.name" style="width: 200px; display: block; margin-bottom: 10px;"/>
+<p><span id="interpolation-selectedProductdetails"></span></p>
+</div>
+<div id="selectedProduct-container" style="display: none;">
+  <h2><span id="interpolation-selectedProductname"></span></h2>
+  <img id="selectedProduct-image" src="" alt="" style="width: 200px; display: block; margin-bottom: 10px;"/>
+  <p><span id="interpolation-selectedProductdetails"></span></p>
+  <button id="selectedProduct-open-btn">Open Product in New Tab</button>
+</div>
+</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

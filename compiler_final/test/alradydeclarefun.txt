@@ -1,0 +1,46 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+export class AppComponent {
+  images = [
+    { name: 'Smartphone X1', source: './assets/1.jpg', details: 'A powerful smartphone with 128GB storage and 6GB RAM.' },
+    { name: 'Laptop Pro 15', source: './assets/1.jpg', details: 'High-performance laptop for professionals and gamers.' },
+    { name: 'Wireless Headphones', source: './assets/2.jpg', details: 'Noise-cancelling wireless headphones with long battery life.' },
+    { name: 'Smartwatch Series 5', source: './assets/3.jpg', details: 'Track your fitness, heart rate, and notifications on the go.' }
+  ];
+
+  selectedProduct: any = null;
+
+  selectProduct(product: any) {
+    this.selectedProduct = product;
+  }
+  selectProduct(product: any) {
+    this.selectedProduct = product;
+  }
+
+
+}
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ CommonModule ],
+  template: `
+    <div style="display: flex;">
+      <div style="margin-right: 20px;">
+        <div *ngFor="let assets of images" (click)="selectProduct(assets)" style="cursor: pointer; margin-bottom: 10px;">
+          <p>{{ assets.name }}</p>
+          <img [src]="assets.source" [alt]="assets.name" style="width: 100px; display: block;"/>
+        </div>
+      </div>
+
+      <div *ngIf="selectedProduct">
+        <h2>{{ selectedProduct.name }}</h2>
+        <img [src]="selectedProduct.source" [alt]="selectedProduct.name" style="width: 200px; display: block; margin-bottom: 10px;"/>
+        <p>{{ selectedProduct.details }}</p>
+
+      </div>
+    </div>
+  `
+})
+
